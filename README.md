@@ -114,7 +114,35 @@ We recommend using [Lazy.nvim](https://github.com/folke/lazy.nvim) to install Co
 
 
 ## Keymappings
-TODO
+If you use `Lazy.nvim` as your package manager, here are some examples showing how to configure keymappings for CodeSnap:
+```lua
+{
+  "mistricky/codesnap.nvim",
+  keys = {
+    { "<leader>cc", "<cmd>CodeSnap<cr>", mode = "x", desc = "Save selected code snapshot into clipboard" },
+    { "<leader>cs", "<cmd>CodeSnapSave<cr>", mode = "x", desc = "Save selected code snapshot in ~/Pictures" },
+  },
+  opts = {
+    save_path = "~/Pictures",
+    has_breadcrumbs = true,
+    bg_theme = "bamboo",
+  },
+}
+```
+
+If you use the built-in `vim.pack` (Neovim 0.12+) as your package manager, the same configuration looks like this:
+```lua
+vim.pack.add({ "https://github.com/mistricky/codesnap.nvim" })
+
+require("codesnap").setup({
+  save_path = "~/Pictures",
+  has_breadcrumbs = true,
+  bg_theme = "bamboo",
+})
+
+vim.keymap.set("x", "<leader>cc", "<cmd>CodeSnap<cr>", { desc = "Save selected code snapshot into clipboard" })
+vim.keymap.set("x", "<leader>cs", "<cmd>CodeSnapSave<cr>", { desc = "Save selected code snapshot in ~/Pictures" })
+```
 
 ## ✨Features
 
